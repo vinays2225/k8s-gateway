@@ -14,10 +14,10 @@ Two apps behind one ALB, using Gateway API and the AWS Load Balancer Controller.
 
 - EKS cluster is running and `kubectl` is connected to it
 - `aws`, `eksctl` and `git` are installed
-- Issued ACM certificate for `*.daws92s.store` in the same region. The controller finds it using the Gateway hostname, so there is no ARN in the files
+- Issued ACM certificate for `*.yanvisol.online` in the same region. The controller finds it using the Gateway hostname, so there is no ARN in the files
 - Public subnets have the tag `kubernetes.io/role/elb=1`
 
-Using your own domain? Change `daws92s.store` in `platform/03-gateway.yaml`, `05-app1.yaml` and `06-app2.yaml`.
+Using your own domain? Change `yanvisol.online` in `platform/03-gateway.yaml`, `05-app1.yaml` and `06-app2.yaml`.
 
 ## Files
 
@@ -152,14 +152,14 @@ Get the ALB address:
 kubectl -n roboshop get gateway roboshop -o jsonpath='{.status.addresses[0].value}{"\n"}'
 ```
 
-In Route 53, create alias A records for `app1.daws92s.store` and `app2.daws92s.store` pointing to this ALB.
+In Route 53, create alias A records for `app1.yanvisol.online` and `app2.yanvisol.online` pointing to this ALB.
 
 ## 9. Test
 
 ```bash
-curl https://app1.daws92s.store
-curl https://app2.daws92s.store
-curl -I http://app1.daws92s.store     # 301 to https
+curl https://app1.yanvisol.online
+curl https://app2.yanvisol.online
+curl -I http://app1.yanvisol.online     # 301 to https
 ```
 
 ## Troubleshooting
@@ -176,7 +176,7 @@ kubectl -n kube-system logs -l app.kubernetes.io/name=aws-load-balancer-controll
 |---|---|
 | Gateway has no ADDRESS | Subnets not tagged, IAM permission missing, or no matching ACM certificate. The logs show which one |
 | Nothing happens at all | CRDs were installed after the controller. Run `kubectl -n kube-system rollout restart deploy aws-load-balancer-controller` |
-| `NoMatchingListenerHostname` | App hostname does not match the Gateway hostname `*.daws92s.store` |
+| `NoMatchingListenerHostname` | App hostname does not match the Gateway hostname `*.yanvisol.online` |
 | Port 80 or 443 not on the ALB | No HTTPRoute is attached to that listener |
 | `TargetGroup port is empty` | The service has no TargetGroupConfiguration with `targetType: ip` |
 | 404 | Host or path does not match any HTTPRoute |

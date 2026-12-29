@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-1
+  namespace: roboshop
+  labels:
+    project: roboshop
+    environment: dev
+    tier: backend
+    component: app-1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      project: roboshop
+      environment: dev
+      tier: backend
+      component: app-1  
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        environment: dev
+        tier: backend
+        component: app-1
+    spec:
+      containers:
+        - name: nginx
+          image: vnreddy1234/app1:1.0.0
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-1-service
+  namespace: roboshop
+spec:
+  slector:
+    project: roboshop
+    environment: dev
+    tier: backend
+    component: app-1
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+---          
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: app1
+  namespace: roboshop # must be the same namespace as the service
+spec:
+  targetReference:
+    kind: Service
+    name: app-1-service
+  defaultConfiguration:
+    targetType: ip # default is instance, which needs a NodePort service
+    healthCheckConfig:
+      healthCheckPath: /
+      healthCheckInterval: 10
+      healthyThresholdCount: 2
+    targetGroupAttributes:
+    - key: deregistration_delay.timeout_seconds
+      value: "30"
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: app1
+  namespace: roboshop
+spec:
+  parentRefs:
+  - name: roboshop-alb-gateway
+    sectionName: https # listener
+  hostnames:
+  - app1.yanvisol.online # if some one hits app1.daws92s.store on https listener
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: app1 # redirect traffic app1 target group configuration
+      port: 80      

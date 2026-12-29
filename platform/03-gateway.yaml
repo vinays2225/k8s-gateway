@@ -1,0 +1,26 @@
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: Gateway
+metadata:
+  name: roboshop-alb-gateway
+  namespace: roboshop
+spec:
+  gatewayClassName: aws-alb
+  infrastructure:
+    parametersRef:
+      kind: LoadBalancerConfiguration
+      name: roboshop-alb
+      group: gateway.k8s.aws
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https
+      hostname: "*.yanvisol.online"
+      protocol: HTTPS
+      port: 443
+      allowedRoutes:
+        namespaces:
+          from: Same

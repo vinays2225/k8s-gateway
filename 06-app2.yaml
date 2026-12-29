@@ -82,12 +82,12 @@ spec:
   - name: roboshop-alb-gateway
     sectionName: https # listener
   hostnames:
-  - app2.yanvisol.online # if some one hits app2.daws92s.store on https listener
+  - app2.yanvisol.online # if some one hits app2.yanvisol.online on https listener
   rules:
   - matches:
     - path:
         type: PathPrefix
         value: /
     backendRefs:
-    - name: app-1-service # redirect traffic app2 target group configuration
+    - name: app-2-service # redirect traffic app2 target group configuration
       port: 80      

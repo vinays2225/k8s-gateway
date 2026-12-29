@@ -82,7 +82,7 @@ spec:
   - name: roboshop-alb-gateway
     sectionName: https # listener
   hostnames:
-  - app1.yanvisol.online # if some one hits app1.daws92s.store on https listener
+  - app1.yanvisol.online # if some one hits app1.yanvisol.online on https listener
   rules:
   - matches:
     - path:

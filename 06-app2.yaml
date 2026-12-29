@@ -89,5 +89,5 @@ spec:
         type: PathPrefix
         value: /
     backendRefs:
-    - name: app2 # redirect traffic app2 target group configuration
+    - name: app-1-service # redirect traffic app2 target group configuration
       port: 80      

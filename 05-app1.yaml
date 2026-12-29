@@ -43,7 +43,7 @@ metadata:
   name: app-1-service
   namespace: roboshop
 spec:
-  slector:
+  selector:
     project: roboshop
     environment: dev
     tier: backend

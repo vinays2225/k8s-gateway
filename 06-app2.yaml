@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: vnreddy1234/app2:1.0.0
+          image: vnreddy1234/app2:1.2.0
           resources:
             requests:
               cpu: 100m
